@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation of Acid Rain</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <h1>Formation of Acid Rain</h1>
+        <p class="subtitle">Watch, click, and discover how acid rain forms and harms the environment.</p>
+      </div>
+      <div class="topbar-controls">
+        <button id="restartBtn" class="ghost-btn">Restart</button>
+      </div>
+    </header>
+
+    <section class="progress-panel">
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="screen-counter">Screen <span id="screenNumber">1</span> / 5</div>
+    </section>
+
+    <main>
+      <section class="screen active" data-screen="0">
+        <div class="screen-layout two-col">
+          <div class="scene-card">
+            <div class="scene sky-ground" id="sceneSources">
+              <div class="sun small"></div>
+              <div class="cloud cloud-a"></div>
+              <div class="cloud cloud-b"></div>
+
+              <div class="factory clickable" id="factoryHotspot" tabindex="0" role="button" aria-label="Factory emissions">
+                <div class="chimney c1"></div>
+                <div class="chimney c2"></div>
+                <div class="building"></div>
+                <div class="smoke-stack smoke-1"></div>
+                <div class="smoke-stack smoke-2"></div>
+                <div class="smoke-stack smoke-3"></div>
+                <div class="hotspot-label">Factory</div>
+              </div>
+
+              <div class="car clickable" id="carHotspot" tabindex="0" role="button" aria-label="Car emissions">
+                <div class="car-body"></div>
+                <div class="car-top"></div>
+                <div class="wheel left"></div>
+                <div class="wheel right"></div>
+                <div class="exhaust exhaust-1"></div>
+                <div class="exhaust exhaust-2"></div>
+                <div class="hotspot-label">Car</div>
+              </div>
+
+              <div id="so2Bubble" class="gas-bubble sulfur hidden">SO₂</div>
+              <div id="noxBubble" class="gas-bubble nitrogen hidden">NO / NO₂</div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h2>Screen 1: Where do the gases come from?</h2>
+            <p>Click the <strong>factory</strong> and the <strong>car</strong> to reveal the gases that start the acid rain story.</p>
+            <div class="info-list">
+              <div id="factoryInfo" class="info-chip muted">Factory burning fossil fuels releases <strong>sulfur dioxide (SO₂)</strong>.</div>
+              <div id="carInfo" class="info-chip muted">Hot car engines help form <strong>nitrogen oxides</strong> such as <strong>NO</strong> and <strong>NO₂</strong>.</div>
+            </div>
+
+            <div class="equation-box captions-on">
+              <h3>Key ideas</h3>
+              <p>Fossil fuels contain <strong>carbon</strong> and <strong>sulfur</strong>.</p>
+              <p>High temperatures in engines help nitrogen and oxygen react.</p>
+            </div>
+
+            <button id="toScreen2" class="primary-btn" disabled>Next: Into the sky</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="1">
+        <div class="screen-layout two-col">
+          <div class="scene-card">
+            <div class="scene atmosphere-scene" id="sceneSky">
+              <div class="sun big pulse" id="sunlightBtn" tabindex="0" role="button" aria-label="Turn on sunlight">
+                <span>Click the sun</span>
+              </div>
+              <div class="cloud cloud-c"></div>
+              <div class="cloud cloud-d"></div>
+
+              <div class="gas-stream sulfur-stream">
+                <div class="gas-dot sulfur rise r1">SO₂</div>
+                <div class="gas-dot sulfur rise r2">SO₂</div>
+                <div class="gas-dot sulfur rise r3">SO₂</div>
+              </div>
+
+              <div class="gas-stream nitrogen-stream">
+                <div class="gas-dot nitrogen rise r4">NO</div>
+                <div class="gas-dot nitrogen rise r5">NO</div>
+                <div class="gas-dot nitrogen rise r6">NO₂</div>
+              </div>
+
+              <div id="reactionFlash" class="reaction-flash hidden">Sunlight helps SO₂ react with oxygen to form SO₃.<br>Sunlight helps NO react with oxygen to form NO₂.</div>
+              <div id="so3Tag" class="gas-bubble sulfur hidden">SO₃</div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h2>Screen 2: What happens in the atmosphere?</h2>
+            <p>The gases rise into the sky. Sunlight helps some reactions happen faster.</p>
+
+            <div class="equation-box captions-on">
+              <h3>Atmospheric reactions</h3>
+              <p><strong>Sulfur + oxygen → sulfur dioxide</strong></p>
+              <p><strong>Sulfur dioxide + oxygen → sulfur trioxide</strong></p>
+              <p><strong>Nitrogen + oxygen → nitrogen monoxide</strong></p>
+              <p><strong>Nitrogen monoxide + oxygen → nitrogen dioxide</strong></p>
+            </div>
+
+            <div class="tip-box">Click the <strong>sun</strong> in the animation to trigger the next sulfur reaction.</div>
+
+            <button id="toScreen3" class="primary-btn" disabled>Next: Rainwater reactions</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="2">
+        <div class="screen-layout two-col">
+          <div class="scene-card">
+            <div class="scene rain-scene" id="sceneRain">
+              <div class="cloud rain-cloud clickable" id="cloudHotspot" tabindex="0" role="button" aria-label="Click cloud to start rain">
+                <div class="hotspot-label center">Click cloud</div>
+              </div>
+              <div class="gas-bubble sulfur gas-left">SO₃</div>
+              <div class="gas-bubble nitrogen gas-right">NO₂</div>
+              <div id="raindrops"></div>
+              <div class="beaker-pool">
+                <div id="waterLabel">Natural rainwater</div>
+              </div>
+              <div class="ph-panel">
+                <div class="ph-title">pH meter</div>
+                <div class="ph-scale">
+                  <div id="phMarker" class="ph-marker"></div>
+                </div>
+                <div class="ph-labels"><span>4</span><span>5</span><span>6</span></div>
+                <div id="phReadout" class="ph-readout">pH 5.5 (natural rain)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h2>Screen 3: How does rain become acidic?</h2>
+            <p>First, key in the <strong>pH of natural rainwater</strong>. Then click the <strong>cloud</strong> to watch the gases dissolve in rainwater and form acids.</p>
+
+            <div class="equation-box captions-on">
+              <h3>Rainwater reactions</h3>
+              <p><strong>Sulfur trioxide + water → sulfuric acid</strong></p>
+              <p><strong>Nitrogen dioxide + water → nitric acid</strong></p>
+              <p><strong>Carbon dioxide + water → carbonic acid</strong> (natural rain is only slightly acidic)</p>
+            </div>
+
+            <div class="question-card">
+              <h3>Before you click the cloud</h3>
+              <label for="naturalPhInput">What is the pH of natural rainwater?</label>
+              <div class="input-row">
+                <input id="naturalPhInput" type="number" min="0" max="14" step="0.1" placeholder="" />
+                <button id="checkNaturalPhBtn" class="ghost-btn">Check</button>
+              </div>
+              <p id="naturalPhFeedback" class="feedback-text">Enter the pH first to unlock the cloud.</p>
+            </div>
+
+            <div id="acidCards" class="info-list hidden">
+              <div class="info-chip">SO₃ + water forms <strong>sulfuric acid</strong>.</div>
+              <div class="info-chip">NO₂ + water forms <strong>nitric acid</strong>.</div>
+              <div class="info-chip">Acid rain is usually around <strong>pH 4</strong>.</div>
+            </div>
+
+            <div id="acidPhQuestion" class="question-card hidden">
+              <h3>After the rain becomes acidic</h3>
+              <label for="acidPhInput">What is the pH of acid rain in this lesson?</label>
+              <div class="input-row">
+                <input id="acidPhInput" type="number" min="0" max="14" step="0.1" placeholder="" />
+                <button id="checkAcidPhBtn" class="ghost-btn">Check</button>
+              </div>
+              <p id="acidPhFeedback" class="feedback-text">Answer this to unlock the next screen.</p>
+            </div>
+
+            <button id="toScreen4" class="primary-btn" disabled>Next: Damage to the environment</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="3">
+        <div class="screen-layout two-col">
+          <div class="scene-card">
+            <div class="scene damage-scene" id="sceneDamage">
+              <div class="cloud storm-cloud"></div>
+              <div class="rain-overlay"></div>
+              <div class="damage-item statue clickable" id="statueHotspot" tabindex="0" role="button" aria-label="Statue damage">
+                <div class="hotspot-label">Statue</div>
+                <div class="statue-head"></div>
+                <div class="statue-body"></div>
+                <div class="crack crack-1 hidden"></div>
+                <div class="crack crack-2 hidden"></div>
+              </div>
+              <div class="damage-item metal clickable" id="metalHotspot" tabindex="0" role="button" aria-label="Metal corrosion">
+                <div class="hotspot-label">Metal</div>
+                <div class="beam beam-h"></div>
+                <div class="beam beam-v"></div>
+                <div class="rust rust-1 hidden"></div>
+                <div class="rust rust-2 hidden"></div>
+              </div>
+              <div class="damage-item tree clickable" id="treeHotspot" tabindex="0" role="button" aria-label="Tree damage">
+                <div class="hotspot-label">Tree</div>
+                <div class="tree-top"></div>
+                <div class="tree-trunk"></div>
+                <div class="leaf-fall leaf-1 hidden"></div>
+                <div class="leaf-fall leaf-2 hidden"></div>
+              </div>
+              <div class="damage-item pond clickable" id="pondHotspot" tabindex="0" role="button" aria-label="Pond damage">
+                <div class="hotspot-label">Pond</div>
+                <div class="fish fish-1"></div>
+                <div class="fish fish-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h2>Screen 4: What damage can acid rain cause?</h2>
+            <p>Click each object to see how acid rain affects it.</p>
+
+            <div id="damageLog" class="damage-log">
+              <div class="log-placeholder">No damage selected yet. Tap an object in the scene.</div>
+            </div>
+
+            <button id="toScreen5" class="primary-btn" disabled>Next: Quick check</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="4">
+        <div class="screen-layout two-col final-layout">
+          <div class="content-card full-height">
+            <h2>Screen 5: Quick check</h2>
+            <p>Try these three questions. Your score updates instantly.</p>
+
+            <div class="quiz-card">
+              <div class="question">1. Which gas forms <strong>sulfuric acid</strong> when it reacts with water?</div>
+              <div class="options" data-question="q1">
+                <button class="option-btn" data-correct="false">SO₂</button>
+                <button class="option-btn" data-correct="true">SO₃</button>
+                <button class="option-btn" data-correct="false">CO₂</button>
+              </div>
+            </div>
+
+            <div class="quiz-card">
+              <div class="question">2. Normal rain is slightly acidic mainly because of...</div>
+              <div class="options" data-question="q2">
+                <button class="option-btn" data-correct="true">carbon dioxide forming carbonic acid</button>
+                <button class="option-btn" data-correct="false">nitrogen monoxide forming nitric acid</button>
+                <button class="option-btn" data-correct="false">sulfur forming sulfuric acid directly</button>
+              </div>
+            </div>
+
+            <div class="quiz-card">
+              <div class="question">3. Which of these is an effect of acid rain?</div>
+              <div class="options" data-question="q3">
+                <button class="option-btn" data-correct="false">It makes marble stronger</button>
+                <button class="option-btn" data-correct="true">It corrodes metals and damages statues</button>
+                <button class="option-btn" data-correct="false">It turns rain into pure water</button>
+              </div>
+            </div>
+
+            <div class="score-panel">
+              <div id="scoreText">Score: 0 / 3</div>
+              <div id="finalMessage">Click an answer for each question.</div>
+            </div>
+          </div>
+
+          <div class="content-card full-height formula-card">
+            <h2>Chemical summary</h2>
+            <table class="formula-table">
+              <thead>
+                <tr><th>Name</th><th>Formula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sulfur dioxide</td><td>SO₂</td></tr>
+                <tr><td>Sulfur trioxide</td><td>SO₃</td></tr>
+                <tr><td>Nitrogen monoxide</td><td>NO</td></tr>
+                <tr><td>Nitrogen dioxide</td><td>NO₂</td></tr>
+                <tr><td>Carbon dioxide</td><td>CO₂</td></tr>
+                <tr><td>Sulfuric acid</td><td>H₂SO₄</td></tr>
+                <tr><td>Nitric acid</td><td>HNO₃</td></tr>
+                <tr><td>Carbonic acid</td><td>H₂CO₃</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="nav-footer">
+      <button id="prevBtn" class="ghost-btn" disabled>Previous</button>
+      <button id="nextBtn" class="primary-btn">Next</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
